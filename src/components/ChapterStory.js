@@ -45,7 +45,11 @@ const ChapterStory = ({ day, practiceMode, onStartGame, onBack }) => {
             </button>
             <button
               onClick={handleStartGame}
-              className="px-12 py-4 bg-gradient-to-r from-pink-500 to-green-500 hover:from-pink-400 hover:to-green-400 text-green-100 font-bold text-xl rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-pink-400/50"
+              className="px-12 py-4 bg-gradient-to-r from-pink-
+              
+              
+              
+              0 to-green-500 hover:from-pink-400 hover:to-green-400 text-green-100 font-bold text-xl rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-pink-400/50"
             >
               🚀 Start Battle!
             </button>
@@ -108,7 +112,7 @@ const ChapterStory = ({ day, practiceMode, onStartGame, onBack }) => {
           <div className="bg-pink-600/20 rounded-2xl p-6 mb-8 border-2 border-pink-400">
             <h3 className="text-2xl font-bold text-green-300 mb-4">🎯 Your Mission</h3>
             <div className="text-green-100 text-left space-y-2">
-              <p>• Answer 50 questions correctly</p>
+              <p>• Answer 35 questions correctly</p>
               <p>• Each correct answer powers up your hero's attack</p>
               <p>• Wrong answers give the villain strength</p>
               <p>• Multiplication: Defeat the villain with 3 or fewer mistakes to win!</p>

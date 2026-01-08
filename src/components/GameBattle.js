@@ -3,7 +3,9 @@ import { gameData, generateQuestions, sounds } from '../data/gameData';
 
 const GameBattle = ({ day, practiceMode, onGameComplete, onBack, onBackToHome }) => {
   const chapter = gameData[day];
-  const [questions] = useState(() => generateQuestions(50, practiceMode, day));
+  const QUESTIONS_PER_CHAPTER = 35;
+  const MAX_MISTAKES = 5;
+  const [questions] = useState(() => generateQuestions(QUESTIONS_PER_CHAPTER, practiceMode, day));
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [userAnswer, setUserAnswer] = useState('');
   const [score, setScore] = useState(0);
@@ -130,10 +132,7 @@ const GameBattle = ({ day, practiceMode, onGameComplete, onBack, onBackToHome })
         }, 100);
       } else {
         // Game finished
-        let winThreshold = 3;
-        if (practiceMode === 'division') {
-          winThreshold = 10;
-        }
+        const winThreshold = MAX_MISTAKES;
         const won = wrongAnswers + (isCorrect ? 0 : 1) <= winThreshold;
         setVictory(won);
         setGameOver(true);
@@ -190,9 +189,9 @@ const GameBattle = ({ day, practiceMode, onGameComplete, onBack, onBackToHome })
           <div className="bg-green-900/20 rounded-2xl p-6 mb-8">
             <h2 className="text-2xl font-bold text-pink-300 mb-4">Battle Results</h2>
             <div className="text-lg text-green-100 space-y-2">
-              <p>Correct Answers: <span className="text-pink-300 font-bold">{score}/50</span></p>
-              <p>Wrong Answers: <span className="text-green-300 font-bold">{wrongAnswers}/50</span></p>
-              <p>Accuracy: <span className="text-pink-400 font-bold">{Math.round((score/50) * 100)}%</span></p>
+              <p>Correct Answers: <span className="text-pink-300 font-bold">{score}/{QUESTIONS_PER_CHAPTER}</span></p>
+              <p>Wrong Answers: <span className="text-green-300 font-bold">{wrongAnswers}/{QUESTIONS_PER_CHAPTER}</span></p>
+              <p>Accuracy: <span className="text-pink-400 font-bold">{Math.round((score/QUESTIONS_PER_CHAPTER) * 100)}%</span></p>
               <p>Time Taken: <span className="text-green-300 font-bold">{formatTime(elapsedSeconds)}</span></p>
             </div>
           </div>
@@ -251,7 +250,7 @@ const GameBattle = ({ day, practiceMode, onGameComplete, onBack, onBackToHome })
         <div className="flex justify-between items-center bg-black/30 rounded-2xl p-4 relative">
           <div className="text-green-100">
             <h1 className="text-2xl font-bold">{chapter.title}</h1>
-            <p className="text-pink-300">Question {currentQuestionIndex + 1} of 50</p>
+            <p className="text-pink-300">Question {currentQuestionIndex + 1} of {QUESTIONS_PER_CHAPTER}</p>
           </div>
           {/* Stopwatch Centered */}
           <div className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
@@ -282,7 +281,7 @@ const GameBattle = ({ day, practiceMode, onGameComplete, onBack, onBackToHome })
             </button>
             <div className="text-green-100 text-right">
               <p>Correct: <span className="text-pink-300 font-bold">{score}</span></p>
-              <p>Wrong: <span className="text-green-300 font-bold">{wrongAnswers}/3</span></p>
+              <p>Wrong: <span className="text-green-300 font-bold">{wrongAnswers}/{MAX_MISTAKES}</span></p>
             </div>
           </div>
         </div>
