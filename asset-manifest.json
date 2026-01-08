@@ -1,0 +1,26 @@
+{
+  "files": {
+    "main.css": "/35QFullMult/static/css/main.8fc3f46e.css",
+    "main.js": "/35QFullMult/static/js/main.5bc85204.js",
+    "static/media/madamemorrible.png": "/35QFullMult/static/media/madamemorrible.85e5322e5c6c1fb41db0.png",
+    "static/media/flyingmonkey.png": "/35QFullMult/static/media/flyingmonkey.424903e2466e83b92624.png",
+    "static/media/elphaba.png": "/35QFullMult/static/media/elphaba.c40fd8a533e1a411b9a4.png",
+    "static/media/demon.png": "/35QFullMult/static/media/demon.4bf3a441afb04b0f5f71.png",
+    "static/media/fiyero.png": "/35QFullMult/static/media/fiyero.f7d34069901549b4920b.png",
+    "static/media/glinda.png": "/35QFullMult/static/media/glinda.881e9bc713f86ccda6b1.png",
+    "static/media/nessarose.png": "/35QFullMult/static/media/nessarose.0c714417e91e0533b2dd.png",
+    "static/media/Wicked1.MP3": "/35QFullMult/static/media/Wicked1.295e48df2c52bd4b5318.MP3",
+    "static/media/wrong.mp3": "/35QFullMult/static/media/wrong.3d0ed4d52bf041fd04c9.mp3",
+    "static/media/Wicked3.MP3": "/35QFullMult/static/media/Wicked3.f0e25c772976e6ed4b82.MP3",
+    "static/media/Wicked2.MP3": "/35QFullMult/static/media/Wicked2.e4320c1109d6a6b2edaa.MP3",
+    "static/media/Wicked4.MP3": "/35QFullMult/static/media/Wicked4.1d1515357ad7f6049130.MP3",
+    "static/media/boq.png": "/35QFullMult/static/media/boq.d7772c5b8b29826f10e3.png",
+    "index.html": "/35QFullMult/index.html",
+    "main.8fc3f46e.css.map": "/35QFullMult/static/css/main.8fc3f46e.css.map",
+    "main.5bc85204.js.map": "/35QFullMult/static/js/main.5bc85204.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.8fc3f46e.css",
+    "static/js/main.5bc85204.js"
+  ]
+}
