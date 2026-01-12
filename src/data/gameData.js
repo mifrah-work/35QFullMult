@@ -86,7 +86,19 @@ export const sounds = {
   wrong: wrongSound
 };
 
-export const multiplicationTables = [3, 4];
+
+// Multiplication chapters with specific times tables
+export const multiplicationChapterTables = {
+  1: [1, 2, 3],        // Chapter 1: 1-3
+  2: [3, 4, 5],        // Chapter 2: 3-5
+  3: [1, 2, 3, 4, 5],  // Chapter 3: 1-5
+  4: [6, 7],           // Chapter 4: 6-7
+  5: [6, 7, 8, 9],     // Chapter 5: 6-9
+  6: [1,2,3,4,5,6,7,8,9,10], // Chapter 6: 1-10
+  7: [1,2,3,4,5,6,7,8,9,10]  // Chapter 7: 1-10
+};
+
+export const multiplicationTables = [1,2,3,4,5,6,7,8,9,10]; // fallback
 
 // Division chapters with specific times tables
 export const divisionChapterTables = {
@@ -104,11 +116,9 @@ export const generateQuestion = (practiceMode = 'multiplication', chapter = 1) =
     // Get tables for this chapter
     const tables = divisionChapterTables[chapter] || [2, 3];
     const divisor = tables[Math.floor(Math.random() * tables.length)];
-    
     // Generate a division problem (divisor × multiplier = dividend)
     const multiplier = Math.floor(Math.random() * 10) + 1;
     const dividend = divisor * multiplier;
-    
     return {
       question: `${dividend} ÷ ${divisor}`,
       answer: multiplier,
@@ -117,10 +127,10 @@ export const generateQuestion = (practiceMode = 'multiplication', chapter = 1) =
       dividend
     };
   } else {
-    // Multiplication mode
-    const table = multiplicationTables[Math.floor(Math.random() * multiplicationTables.length)];
+    // Multiplication mode with chapter-specific tables
+    const tables = multiplicationChapterTables[chapter] || multiplicationTables;
+    const table = tables[Math.floor(Math.random() * tables.length)];
     const multiplier = Math.floor(Math.random() * 10) + 1;
-    
     return {
       question: `${table} × ${multiplier}`,
       answer: table * multiplier,
